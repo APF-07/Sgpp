@@ -1,0 +1,6 @@
+.git
+.env
+app/sgpp_clever_import.sql
+app/fotos_perfil/*
+app/intentos-*.json
+app/Correo-UNDAC.md
