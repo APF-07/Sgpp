@@ -6,7 +6,8 @@ function verificarAcceso(string $correo, string $clave): ?array
 {
     $ip = hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'local');
     $cuenta = hash('sha256', $ip . strtolower($correo));
-    $ruta = __DIR__ . '/intentos-' . substr($ip, 0, 2) . '.json';
+    $ruta = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR
+        . 'sgpp-intentos-' . substr($ip, 0, 2) . '.json';
     $archivo = @fopen($ruta, 'c+');
     if (!$archivo || !flock($archivo, LOCK_EX)) {
         http_response_code(503);
