@@ -1,0 +1,175 @@
+.director-portada .atajos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+.director-portada .atajos a {
+    margin: 0;
+    padding: .62rem .92rem;
+    border: 1px solid #ffffff50;
+    background: #102a65;
+    color: #fff;
+    box-shadow: none;
+}
+.director-portada .atajos a:first-child, .director-portada .atajos a:hover {
+    background: white;
+    color: #153f96;
+}
+.inicio-grid {
+    --en_practicas: #3884eb;
+    --en_revision: #e99a27;
+    --aprobado: #159581;
+    --sin_asignar: #8594ad;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-block: 1.5rem;
+    align-items: start;
+}
+.director-contenido .inicio-grid > section {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1rem, 2vw, 1.65rem);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    background: var(--papel);
+    box-shadow: var(--sombra);
+}
+.inicio-grid svg {
+    flex: none;
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.inicio-grid [hidden] { display: none; }
+.inicio-grid a { color: var(--tinta); }
+.inicio-grid :focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.inicio-cabecera, .tareas-pie, .avance-tiempo, .avance-dato {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+}
+.inicio-grid .inicio-cabecera h2 { margin: 0; font-size: 1.1rem; }
+.inicio-cabecera select, .tareas-pie button {
+    width: auto;
+    padding: .5rem .65rem;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    color: var(--texto);
+    background: var(--campo);
+    font: inherit;
+    font-size: .82rem;
+}
+.pago-certificado {
+    margin-block: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--borde);
+    border-inline-start: 4px solid var(--tinta);
+    border-radius: 12px;
+    background: var(--campo);
+    color: var(--texto);
+    text-align: start;
+}
+.pago-certificado h4 { margin: 0; }
+.pago-certificado p { margin: .55rem 0; color: var(--sutil); }
+.pago-certificado a { color: var(--tinta); }
+.flujo-form button:disabled { opacity: .55; cursor: default; }
+.total-tareas {
+    display: inline-block;
+    margin-left: .3rem;
+    border-radius: 1rem;
+    padding: .2rem .55rem;
+    font-size: .8rem;
+    vertical-align: middle;
+    background: var(--suave);
+    color: var(--tinta);
+}
+.lista-tareas { list-style: none; margin: 1rem 0 0; padding: 0; }
+.lista-tareas li + li { border-top: 1px solid var(--borde); }
+.lista-tareas a {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .85rem .25rem;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.lista-tareas a:hover, .leyenda-inicio a:hover { background: var(--campo); }
+.tarea-icono {
+    width: 2.55rem;
+    height: 2.55rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--suave);
+    border-radius: 12px;
+}
+.tarea-texto { display: grid; flex: 1; min-width: 0; gap: .2rem; overflow-wrap: anywhere; }
+.tarea-texto strong { font-size: .91rem; color: var(--texto); }
+.tarea-texto small, .fecha-tarea, .tareas-pie, .avance-tiempo { color: var(--sutil); font-size: .8rem; }
+.fecha-tarea.urgente { color: #a53913; font-weight: 700; }
+.oscuro .fecha-tarea.urgente { color: #ffb69c; }
+.tareas-pie { padding-top: .75rem; border-top: 1px solid var(--borde); }
+.tareas-pie button { cursor: pointer; color: var(--tinta); }
+.tareas-listas, .guia-inicio, .aviso-parcial {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--campo);
+    color: var(--sutil);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+.tareas-listas svg { vertical-align: middle; color: var(--tinta); margin-right: .4rem; }
+.tareas-listas strong { color: var(--texto); }
+.tareas-listas p { margin: .4rem 0; }
+.guia-inicio { padding-left: 2.3rem; }
+.guia-inicio li + li { margin-top: .45rem; }
+.avance-inicio { display: grid; gap: .65rem; margin-top: 1.15rem; }
+.avance-inicio > strong, .avance-dato b { overflow-wrap: anywhere; }
+.avance-inicio .director-estado { justify-self: start; }
+.avance-inicio progress { width: 100%; height: .55rem; accent-color: var(--tinta); }
+.avance-dato { padding-top: .65rem; border-top: 1px solid var(--borde); font-size: .85rem; color: var(--sutil); }
+.avance-dato b { color: var(--texto); }
+.resumen-grafico { display: flex; align-items: center; gap: 1.25rem; margin: 1.15rem 0; flex-wrap: wrap; }
+.anillo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 6.8rem;
+    aspect-ratio: 1;
+    background: var(--borde);
+    border-radius: 50%;
+}
+.anillo span {
+    display: grid;
+    place-content: center;
+    width: 78%;
+    aspect-ratio: 1;
+    background: var(--papel);
+    border-radius: 50%;
+    text-align: center;
+    color: var(--sutil);
+    font-size: .72rem;
+}
+.anillo b { color: var(--texto); font-size: 1.55rem; }
+.leyenda-inicio { flex: 1 1 9rem; }
+.leyenda-inicio a { display: flex; align-items: center; gap: .55rem; padding: .35rem; border-radius: 6px; color: var(--texto); font-size: .85rem; text-decoration: none; }
+.leyenda-inicio a::before { content: ""; width: .6rem; height: .6rem; background: var(--marca); border-radius: 50%; }
+.leyenda-inicio b { margin-left: auto; }
+.ver-seguimiento, .inicio-cabecera > a { font-size: .84rem; font-weight: 700; }
+@media (max-width: 1000px) {
+    .inicio-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 550px) {
+    .lista-tareas a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .35rem .65rem; }
+    .lista-tareas a > svg { grid-column: 3; grid-row: 1; }
+    .fecha-tarea { grid-column: 2; grid-row: 2; }
+}

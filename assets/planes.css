@@ -1,0 +1,32 @@
+.plan-contador {
+    margin-left:auto; padding:3px 9px; border-radius:16px; background:#ffdc9b;
+    color:#643809; font-size:.78rem; font-weight:800;
+}
+.plan { margin-top:12px; border:1px solid var(--borde); border-radius:15px; overflow-wrap:anywhere; }
+.plan summary,.plan a { color:var(--tinta); font-size:.9rem; font-weight:700; cursor:pointer; }
+.plan>summary {
+    padding:15px; background:var(--campo); display:flex; align-items:center; flex-wrap:wrap;
+    gap:10px; border-radius:15px; list-style:none;
+}
+.plan>summary::-webkit-details-marker { display:none; }
+.plan>summary:before {
+    content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0;
+    transform:rotate(-45deg); margin-inline:3px 5px;
+}
+.plan[open]>summary:before { transform:rotate(45deg); }
+.plan>summary span:first-child { flex:1 1 12rem; }
+.plan[open]>summary { border-radius:15px 15px 0 0; border-bottom:1px solid var(--borde); }
+.plan-cuerpo { padding:clamp(14px,2vw,22px); font-size:.9rem; line-height:1.6; }
+.plan-fecha,.plan small { margin:0 0 5px; color:var(--sutil); font-size:.84rem; }
+.plan-textos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:12px; margin-block:16px; }
+.plan-textos>div { background:var(--campo); border-radius:12px; padding:14px; }
+.plan-textos p,.plan .flujo-observacion p { white-space:pre-wrap; margin:.3rem 0 0; }
+.plan .flujo-observacion { margin:14px 0; }
+.plan textarea { display:block; resize:vertical; width:100%; padding:12px; font:500 .92rem/1.5 Jakarta,sans-serif; border:1px solid var(--borde); border-radius:10px; margin-top:6px; }
+.plan textarea::placeholder { color:var(--sutil); }
+.plan input[type=file] { display:block; margin-top:6px; font-weight:500; }
+.plan .director-acciones,.plan-historial,.plan-revision details { margin-top:16px; }
+.plan-revision details,.plan-historial { padding-top:14px; border-top:1px solid var(--borde); }
+.plan-revision details button { background:#934014; box-shadow:0 3px #662300; }
+.plan-historial details { margin:12px 0; }
+@media(max-width:540px){.plan>summary span:first-child{flex-basis:80%}.plan .director-acciones button{width:100%}}

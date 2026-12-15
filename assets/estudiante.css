@@ -1,0 +1,267 @@
+.perfil-pagina { width: min(100%, 74rem); padding-block: clamp(1rem, 2vw, 1.65rem); }
+.perfil-pagina .estudiante-perfil { margin-block: 0; }
+.perfil-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 2.6rem;
+    padding: .65rem 1.05rem;
+    border: 1px solid #c7d8f2;
+    border-radius: .65rem;
+    color: #193e7d;
+    background: #fff;
+    box-shadow: 0 3px 0 #dce7f8;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.perfil-volver svg { width: 1rem; height: 1rem; }
+.perfil-volver:hover { border-color: #9bb8e6; background: #eff5ff; }
+.perfil-volver:active { box-shadow: none; }
+.estudiante-perfil {
+    display: grid;
+    gap: 1rem;
+}
+.estudiante-perfil-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: .85rem clamp(1rem, 2vw, 1.4rem);
+    border: 1px solid #dce6f6;
+    border-radius: .9rem;
+    background: #fff;
+}
+.perfil-titulo { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.estudiante-perfil-cabecera h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.estudiante-perfil-cabecera p { margin: .25rem 0 0; color: #526781; font-size: .81rem; line-height: 1.4; }
+.estudiante-perfil-cabecera img { flex: none; width: 3rem; height: 3rem; padding: .25rem; border-radius: .65rem; background: #edf4ff; }
+.estudiante-perfil-contenido {
+    display: grid;
+    grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+}
+.estudiante-perfil-contenido form { min-width: 0; padding: clamp(1rem, 2vw, 1.35rem); border: 1px solid #dce6f6; border-radius: .9rem; background: #fff; box-shadow: 0 6px 18px #173d7b0b; }
+.estudiante-perfil-foto { background: linear-gradient(165deg, #ecf4ff, #f8fbff 70%); text-align: center; }
+.estudiante-perfil-foto .perfil-avatar {
+    width: 5.5rem;
+    margin: .2rem auto 1rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    font-size: 1.45rem;
+    box-shadow: 0 0 0 1px #c9dbf6, 0 6px 14px #173d7b27;
+}
+.estudiante-perfil-foto .perfil-avatar img { object-position: center 35%; }
+.estudiante-perfil-foto .perfil-rol { margin-top: .25rem; }
+.perfil-carga {
+    margin-top: .85rem;
+}
+.perfil-carga label {
+    position: relative;
+    margin: 0;
+    padding: .55rem .7rem;
+    border: 1px solid #ceddf4;
+    border-radius: .55rem;
+    color: #193e7d;
+    background: #edf4ff;
+    cursor: pointer;
+}
+.perfil-carga label:hover { background: #e3eeff; }
+.perfil-carga label:focus-within { outline: 3px solid #386deb; outline-offset: 3px; }
+.perfil-carga input { position: absolute; inset: 0; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+.estudiante-perfil-foto .director-acciones button { width: 100%; }
+.estudiante-perfil-contenido .perfil-correo-ficha {
+    margin-top: .75rem;
+    padding: .6rem .75rem;
+    border-radius: .55rem;
+    background: #f1f5fc;
+    line-height: 1.55;
+}
+.estudiante-perfil-contenido h2 { margin: 0; font-size: 1.25rem; overflow-wrap: anywhere; }
+.estudiante-perfil-contenido p { margin: .45rem 0; color: #425471; font-size: .85rem; overflow-wrap: anywhere; }
+.estudiante-perfil-contenido .director-acciones { margin-top: .85rem; }
+.perfil-datos-academicos { margin-top: .9rem; padding-top: .85rem; border-top: 1px solid #dce6f6; }
+.perfil-fila-academica { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.perfil-fila-triple { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.estudiante-perfil-datos label { margin-top: .72rem; }
+.estudiante-perfil-datos input, .perfil-datos-academicos select { min-height: 2.7rem; }
+.estudiante-perfil-datos > .director-acciones { justify-content: flex-end; margin-top: .9rem; }
+.estudiante-perfil-datos > .director-acciones button { min-height: 2.8rem; padding-inline: 1.2rem; }
+.perfil-datos-academicos select {
+    width: 100%;
+    padding: .5rem .65rem;
+    border: 1px solid #c1cee3;
+    border-radius: .75rem;
+    background: #f8faff;
+    color: #111e38;
+    font: inherit;
+}
+
+@media (max-width: 760px) {
+    .estudiante-perfil-contenido { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .perfil-fila-academica { grid-template-columns: 1fr; }
+}
+
+.estudiante-practica {
+    overflow: hidden;
+    border: 1px solid #d4e0f4;
+    border-radius: 1.15rem;
+    background: #fff;
+    box-shadow: 0 5px 0 #e5edf9, 0 12px 24px #173d7b13;
+}
+
+.estudiante-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
+    padding: 1.2rem clamp(1rem, 3vw, 1.75rem);
+    border-bottom: 1px solid #dce8fc;
+    background: linear-gradient(135deg, #f8fbff 25%, #e6f0ff);
+}
+
+.estudiante-encabezado p {
+    margin: 0 0 .25rem;
+    color: #526b92;
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.estudiante-encabezado h3 {
+    margin: 0;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    overflow-wrap: anywhere;
+}
+
+.estudiante-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: .75rem;
+    margin: 0;
+    padding: 1rem clamp(1rem, 3vw, 1.75rem);
+}
+
+.estudiante-datos dt, .estudiante-avance p, .estudiante-etapas small {
+    color: #4b6285;
+    font-size: .85rem;
+}
+
+.estudiante-datos dd {
+    margin: .2rem 0 0;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.estudiante-avance {
+    margin: 0 clamp(1rem, 3vw, 1.75rem);
+    padding: 1rem;
+    border: 1px solid #d7e5fc;
+    border-radius: .8rem;
+    background: #f2f7ff;
+}
+
+.estudiante-avance h4, .estudiante-informe h4 { margin: 0; font-size: 1rem; }
+.estudiante-avance p { margin: .4rem 0 0; }
+.estudiante-avance strong { color: #17458f; font-size: 1.55rem; }
+.estudiante-avance progress {
+    display: block;
+    width: 100%;
+    height: .75rem;
+    margin-top: .6rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 99px;
+    color: #285ce0;
+    background: #dbe7fa;
+    accent-color: #285ce0;
+}
+.estudiante-avance progress::-webkit-progress-bar { border-radius: 99px; background: #dbe7fa; }
+.estudiante-avance progress::-webkit-progress-value { border-radius: 99px; background: linear-gradient(90deg, #244fb5, #4281ed); }
+.estudiante-avance progress::-moz-progress-bar { border-radius: 99px; background: linear-gradient(90deg, #244fb5, #4281ed); }
+
+.estudiante-informe { padding: 1.15rem clamp(1rem, 3vw, 1.75rem) 1.4rem; }
+.estudiante-etapas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem;
+    margin: .95rem 0 1.15rem;
+    padding: 0;
+    list-style: none;
+}
+.estudiante-etapas li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    color: #273c60;
+    font-size: .83rem;
+    font-weight: 700;
+}
+.estudiante-etapas li:not(:last-child)::before {
+    position: absolute;
+    top: .95rem;
+    inset-inline: 2.3rem 0;
+    height: 2px;
+    background: #dce6f6;
+    content: "";
+}
+.estudiante-etapas li > span {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #d4e0f4;
+    border-radius: 50%;
+    background: #f1f5fc;
+}
+.estudiante-etapas small { display: block; margin-top: .2rem; font-size: .73rem; font-weight: 500; }
+.estudiante-etapas .etapa-actual > span { border-color: #2455bc; color: #fff; background: #285ac3; box-shadow: 0 3px 8px #2455bc40; }
+.estudiante-etapas .etapa-completa > span { border-color: #b7e3ce; color: #176548; background: #e6f7ee; }
+.estudiante-etapas .etapa-completa::before { background: #b7e3ce; }
+.estudiante-informe .flujo-principal { padding: 0; border-color: #c9dafa; box-shadow: 0 3px 0 #dbe7fa; }
+.estudiante-informe .flujo-principal summary { padding: .78rem; border-radius: .6rem; color: white; background: linear-gradient(150deg, #315fc6, #20468e); }
+.estudiante-informe .flujo-principal summary:hover { background: #20468e; }
+.estudiante-informe .flujo-principal[open] { padding: 0 .8rem .8rem; }
+.estudiante-informe .flujo-principal[open] summary { margin-inline: -.8rem; border-radius: .6rem .6rem 0 0; }
+
+@media (max-width: 620px) {
+    .estudiante-etapas { grid-template-columns: 1fr; gap: .7rem; }
+    .estudiante-etapas li { flex-direction: row; align-items: center; }
+    .estudiante-etapas li:not(:last-child)::before { top: 2rem; bottom: -.7rem; inset-inline: .95rem auto; width: 2px; height: auto; }
+}
+.reglamento-estudiante {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    padding: 1rem;
+    border: 1px solid #d5e2f8;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 4px 12px #173d7b0d;
+}
+.reglamento-estudiante svg {
+    width: 2.7rem;
+    height: 2.7rem;
+    padding: .65rem;
+    border-radius: .65rem;
+    color: #204dbb;
+    background: #edf4ff;
+}
+.reglamento-estudiante div { flex: 1 1 13rem; }
+.reglamento-estudiante h2 { margin: 0; }
+.reglamento-estudiante p { margin: .25rem 0 0; color: #425471; font-size: .9rem; }
+.reglamento-estudiante a {
+    padding: .65rem .9rem;
+    border-radius: .6rem;
+    color: #fff;
+    background: #214db8;
+    font-weight: 700;
+    text-decoration: none;
+}
+.reglamento-estudiante a:hover { background: #193e92; }

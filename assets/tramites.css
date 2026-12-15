@@ -1,0 +1,15 @@
+#tramites{scroll-margin-top:100px}
+.tramite{margin-top:12px;border:1px solid #d6e3f6;border-radius:15px;background:#f6f9ff;color:#18345d;overflow-wrap:anywhere}
+.tramite summary{cursor:pointer;color:#1947a4;padding:16px;font-weight:650}
+.tramite summary span{margin-right:14px;color:#18345d}
+.tramite[open]>summary{border-bottom:1px solid #d6e3f6}
+.tramite-cuerpo{display:grid;padding:18px;gap:12px;background:white;border-radius:0 0 15px 15px}
+.tramite-links,.tramite form{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.tramite-links a{font-weight:600;color:#184bb8;text-underline-offset:4px}
+.tramite label{display:grid;gap:7px;flex:1 1 205px;min-width:0;font-size:.9rem;font-weight:600}
+.tramite :is(input,select,textarea,button){box-sizing:border-box;width:100%;min-width:0;border:1px solid #c5d6f1;border-radius:10px;padding:11px;font:inherit;background:#fafcff;color:inherit}
+.tramite button{width:auto;max-width:100%;background:linear-gradient(115deg,#143e97,#235ad5);color:white;cursor:pointer;font-weight:650;box-shadow:0 4px 9px #164da521}
+.tramite button:hover{filter:brightness(1.12)}
+.tramite-cuerpo summary{padding:6px 0;color:#924319}
+.tramite-cuerpo details button{background:#8a401d}
+@media(max-width:620px){.tramite summary span{display:block;margin-bottom:6px}.tramite button{width:100%}}

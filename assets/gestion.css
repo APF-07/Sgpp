@@ -1,0 +1,43 @@
+#otra-empresa[hidden] { display:none; }
+.gestion-titulo {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    padding:clamp(22px,3vw,38px); gap:20px; border-radius:22px; color:white;
+    background:radial-gradient(ellipse at 80% 0%,#2569df,transparent 56%),linear-gradient(115deg,#061b43,#174cad);
+    box-shadow:var(--sombra);
+}
+.gestion-titulo span { font-size:.85rem; color:#a2efff; font-weight:700; }
+.gestion-titulo h1 { font-size:clamp(1.6rem,3vw,2.3rem); margin:.4rem 0; }
+.gestion-titulo p { font-size:.92rem; margin:0; line-height:1.6; color:#d6e6ff; }
+.gestion-titulo a { background:white; color:#153f98; box-shadow:0 3px #a9cbff; padding:12px 18px; }
+.gestion a,.gestion button { text-decoration:none; font-weight:700; font-size:.86rem; border-radius:10px; }
+.gestion a:hover,.gestion button:hover { text-decoration:underline; }
+.gestion-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.gestion-form label { margin:0; min-width:0; }
+.gestion-form .ancho { grid-column:1/-1; }
+.gestion-form small,.gestion-info span { color:var(--sutil); }
+.gestion-form select,.gestion input:not([type=checkbox]) {
+    width:100%; min-height:46px; padding:10px 12px; border:1px solid var(--borde);
+    border-radius:10px; margin-top:8px; font:500 .92rem Jakarta,sans-serif;
+}
+.gestion-filtro,.gestion-opciones,.gestion-lista li { display:flex; align-items:center; flex-wrap:wrap; gap:14px; }
+.gestion .gestion-filtro input[type=search] { flex:1 1 15rem; max-width:32rem; margin:0; }
+.gestion-lista { margin:0 0 14px; list-style:none; padding:0; }
+.gestion-lista li { padding:18px 0; border-top:1px solid var(--borde); }
+.gestion-info { display:grid; gap:5px; flex:1 1 15rem; min-width:0; overflow-wrap:anywhere; }
+.gestion-info span { font-size:.84rem; line-height:1.55; }
+.gestion-info span:empty { display:none; }
+.gestion-estado { font-size:.76rem; font-weight:750; padding:6px 12px; border-radius:20px; }
+.gestion-estado.activo { color:#105839; background:#d8f8eb; }
+.gestion-estado.inactivo { color:var(--sutil); background:var(--campo); }
+.gestion-estado.pendiente { color:#86480a; background:#fff0cf; }
+.oscuro .gestion-estado.activo { color:#79e7c4; background:#0e403d; }
+.oscuro .gestion-estado.pendiente { color:#ffce80; background:#49331d; }
+.gestion-opciones { gap:8px; }
+.gestion-opciones a,.gestion-opciones button { padding:10px 14px; background:var(--suave); color:var(--tinta); border:none; }
+.gestion-opciones button[value=desactivar] { color:#a32f4d; background:#fff0f3; }
+.oscuro .gestion-opciones button[value=desactivar] { color:#ffb1c9; background:#45213a; }
+@media(max-width:680px){
+    .gestion-form { grid-template-columns:minmax(0,1fr); }
+    .gestion-opciones { width:100%; }
+    .gestion-lista li { gap:10px; }
+}
