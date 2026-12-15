@@ -22,11 +22,25 @@ function notificar(PDO $db, int|string $para, string $asunto, string $mensaje, s
     $filtro=is_int($para)?'id=?':'rol=?';
     $columna=$version===2?',destino':'';
     $valor=$version===2?',?':'';
-    $datos=[$informe,$asunto,$mensaje,relojLima()->format('Y-m-d H:i:s')];
-    if ($version===2) $datos[]=$destino;
-    $datos[]=$para;
-    consultaFlujo($db,"INSERT INTO notificaciones(destinatario_id,informe_id,asunto,mensaje,enviada_en$columna)
-        SELECT id,?,?,?,?$valor FROM usuarios WHERE activo=1 AND $filtro",$datos);
+    $destinatarios=consultaFlujo($db,"SELECT id,correo,rol FROM usuarios WHERE activo=1 AND $filtro",[$para])->fetchAll();
+    static $colaManual=null;
+    if ($colaManual===null) {
+        $colaManual=(bool)$db->query("SELECT 1 FROM information_schema.tables WHERE table_schema=DATABASE()
+            AND table_name='correos_notificacion'")->fetchColumn()
+            && !(bool)$db->query("SELECT 1 FROM information_schema.triggers WHERE trigger_schema=DATABASE()
+                AND trigger_name='sgpp_encolar_correo'")->fetchColumn();
+    }
+    foreach ($destinatarios as $destinatario) {
+        $datos=[$destinatario['id'],$informe,$asunto,$mensaje,relojLima()->format('Y-m-d H:i:s')];
+        if ($version===2) $datos[]=$destino;
+        consultaFlujo($db,"INSERT INTO notificaciones(destinatario_id,informe_id,asunto,mensaje,enviada_en$columna)
+            VALUES (?,?,?,?,?$valor)",$datos);
+        if ($colaManual && in_array($destinatario['rol'],['director','jefe','supervisor','estudiante'],true)
+            && correoInstitucional(strtolower(trim($destinatario['correo'])))) {
+            consultaFlujo($db,'INSERT INTO correos_notificacion(notificacion_id,correo,disponible_en)
+                VALUES (?, ?, UTC_TIMESTAMP())',[$db->lastInsertId(),strtolower(trim($destinatario['correo']))]);
+        }
+    }
 }
 
 function avisarTramite(PDO $db, int $id, string $paso): void
